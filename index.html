@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Reception Performance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d3b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#e9eef0;--sf:#fff;--ink:#13262a;--mute:#5b6d70;--line:#d3dcdc;--brand:#0f4c4a;--bi:#fff;--gold:#b7791f;--gbg:#fbefd2;--soft:#e3ecea;--bad:#a63a2b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1617;--sf:#152224;--ink:#e5eeec;--mute:#9bb0ad;--line:#273a3c;--brand:#62c7bb;--bi:#062321;--gold:#efbb5c;--gbg:#35290e;--soft:#1d3033;--bad:#f08a78;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--ink);font:15px/1.45 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:16px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.top h1{font-size:22px;font-weight:800}.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;border-bottom:1px solid var(--line);align-items:center}
+nav a{white-space:nowrap;padding:8px 12px;border-radius:999px;color:var(--mute);text-decoration:none;font-weight:600}
+nav a.on{background:var(--brand);color:var(--bi)}
+input,select,button{font:inherit;color:var(--ink)}
+input,select{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-width:0}
+input[type=color]{padding:2px;width:38px;height:34px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--sf);border-radius:8px;padding:7px 12px;font-weight:600}
+button.p{background:var(--brand);color:var(--bi);border-color:var(--brand)}button.d{color:var(--bad)}button.s{padding:4px 9px;font-size:13px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.hero{border-radius:18px;padding:22px;margin-bottom:16px;color:#fff;background:linear-gradient(120deg,#0b2f2e,var(--c,#0f766e));display:flex;gap:18px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+.hero:after{content:"🏆";position:absolute;right:14px;top:-6px;font-size:96px;opacity:.15}
+.hero .k{font-size:13px;opacity:.85}.hero h2{font-size:34px;font-weight:800;line-height:1.05}
+.hero .pts{margin-left:auto;text-align:right}.hero .pts b{font:800 54px "Bricolage Grotesque",sans-serif;line-height:1;display:block}
+.faces{display:flex;margin-top:8px}.faces .av{margin-right:-8px;border:2px solid #fff}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin-bottom:16px}
+.pod div{background:var(--sf);border:1px solid var(--line);border-radius:14px 14px 4px 4px;padding:12px;text-align:center;border-top:5px solid var(--c)}
+.pod .m{font-size:28px}.pod b{font:700 17px "Bricolage Grotesque",sans-serif;display:block}.pod .n{font:800 26px "Bricolage Grotesque",sans-serif;color:var(--c)}
+.win{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.w{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
+.w .k{font-size:12px;color:var(--mute)}.w .nm{font:700 17px "Bricolage Grotesque",sans-serif;line-height:1.15}.w .sc{font-size:13px;color:var(--mute)}.w .sc b{font-size:20px;color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}.card h2{font-size:18px;margin-bottom:8px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}.row .g{flex:1;min-width:0}
+.av{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px}.av.sm{width:32px;height:32px;font-size:12px}
+.tag{font-size:12px;background:var(--gbg);color:var(--gold);border-radius:6px;padding:1px 7px;font-weight:600;white-space:nowrap}
+.bdg{display:inline-block;font-size:11px;background:var(--soft);border-radius:999px;padding:1px 8px;margin:2px 3px 0 0}
+.num{font:700 20px "Bricolage Grotesque",sans-serif}.mut{color:var(--mute);font-size:13px}
+.th{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:16px}
+.th input.tn{font:700 26px "Bricolage Grotesque",sans-serif;border:1px dashed var(--line);background:transparent;width:min(100%,380px)}.th h2{font-size:28px}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.mc{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:14px;border-top:5px solid var(--c)}
+.mh{display:flex;gap:10px;align-items:center;margin-bottom:8px}.mh .g{flex:1;min-width:0}.mh .nm{font-weight:600;font-size:16px}
+.ln{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}.ln span{flex:1;min-width:0}.ln em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
+.ln input{width:78px}.ln b{min-width:56px;text-align:right;font-size:16px}
+.men{background:var(--soft);border-radius:10px;padding:2px 10px;margin:8px 0}.men .ln:first-child{border-top:0}
+.tk{display:flex;gap:8px;font-size:13px;padding:2px 0 2px 6px}.tk input{margin-top:3px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end;margin-top:10px}.form label{font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:3px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.md{background:var(--sf);border-radius:14px;padding:18px;width:min(420px,100%);display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow:auto}.md label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+.err{background:var(--gbg);color:var(--gold);padding:8px 12px;border-radius:8px;margin-bottom:12px}
+.tv .wrap{max-width:1500px;font-size:19px}.tv .hero h2{font-size:56px}.tv .hero .pts b{font-size:88px}
+@media(max-width:860px){.win,.grid2{grid-template-columns:1fr}.hero .pts{margin-left:0;text-align:left}}
+</style></head>
+<body><div class="wrap"><div id="app"></div></div><div id="modal"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const POINTS={google:3,tripadvisor:5,other:7,booking:10},PN={google:'Google',tripadvisor:'TripAdvisor',other:'Other portal',booking:'Booking.com'},CATS={daily:'Daily operation tasks',train:'Training & development'};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ym=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),todayKey=()=>{const d=new Date();return ym(d)+'-'+String(d.getDate()).padStart(2,'0')};
+const prevM=m=>{const[y,o]=m.split('-').map(Number);return ym(new Date(y,o-2,1))},dim=m=>{const[y,o]=m.split('-').map(Number);return new Date(y,o,0).getDate()};
+const sb=supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_KEY);
+let S={teams:[],members:[],tasks:[],sc:{},dn:new Set(),profiles:[]},prof=null,sess=null,month=ym(),errMsg='',pending=false,confirmKey=null,tmo,ltmo,photo='';
+const role=()=>prof?prof.role:'viewer',ops=()=>role()==='ops',canEdit=t=>ops()||(role()==='leader'&&prof.team_id===t);
+const f1=n=>(Math.round(n*10)/10).toFixed(1),team=id=>S.teams.find(t=>t.id===id)||{name:'',color:'#0f766e'},tm=t=>S.members.filter(m=>m.team_id===t.id).sort((a,b)=>(b.leader?1:0)-(a.leader?1:0)||a.name.localeCompare(b.name));
+
+/* data */
+async function loadProf(){const{data}=await sb.auth.getSession();sess=data.session;prof=null;if(sess){const r=await sb.from('profiles').select('*').eq('id',sess.user.id).single();prof=r.data}}
+async function load(){const rs=await Promise.all(['teams','members','tasks','scores','done'].map(t=>sb.from(t).select('*')));
+  const bad=rs.find(r=>r.error);if(bad){errMsg=bad.error.message;render();return}errMsg='';
+  S.teams=rs[0].data.sort((a,b)=>a.sort-b.sort);S.members=rs[1].data;S.tasks=rs[2].data;S.sc={};rs[3].data.forEach(r=>S.sc[r.member_id+'_'+r.month]=r);S.dn=new Set(rs[4].data.map(r=>r.key));
+  if(ops()){const p=await sb.from('profiles').select('*');S.profiles=p.data||[]}render()}
+const lazyLoad=()=>{clearTimeout(ltmo);ltmo=setTimeout(load,250)};
+const run=async p=>{const r=await p;if(r.error){errMsg=r.error.message;render()}else lazyLoad();return r};
+
+/* scoring */
+const elapsed=mo=>{const c=ym();return mo===c?new Date().getDate():mo<c?dim(mo):1},applies=(t,m)=>t.to_id==='all'||t.to_id===m.team_id||t.to_id===m.id;
+const doneN=(tid,mid,mo)=>{let n=0;for(const k of S.dn)if(k.startsWith(tid+'_'+mid+'_'+mo+'-'))n++;return n};
+function pct(m,cat,mo){let e=0,d=0;for(const t of S.tasks){if(t.cat!==cat||!applies(t,m))continue;if(t.freq==='daily'){e+=elapsed(mo);d+=doneN(t.id,m.id,mo)}else{e++;d+=S.dn.has(t.id+'_'+m.id+'_'+mo)?1:0}}return e?Math.min(100,Math.round(d*100/e)):null}
+function calc(m,mo=month){const r=S.sc[m.id+'_'+mo]||{},p=[r.checkin||0,r.engage||0],d=pct(m,'daily',mo),t=pct(m,'train',mo);if(d!=null)p.push(d);if(t!=null)p.push(t);
+  const perf=p.reduce((a,b)=>a+b,0)/p.length;let mp=0,mc=0;for(const k in POINTS){const n=r['m_'+k]||0;mc+=n;mp+=n*POINTS[k]}return{r,d,t,perf,mp,mc,total:perf+mp}}
+const teamScore=(t,mo=month)=>{const ms=tm(t);return ms.length?ms.reduce((a,m)=>a+calc(m,mo).total,0)/ms.length:0};
+function badges(m,c){const b=[];if(c.mc>=5)b.push('⭐ Name magnet');if(c.t===100)b.push('🎓 Training champ');if((c.r.checkin||0)>=90&&(c.r.engage||0)>=90)b.push('🛎️ Service star');
+  const pv=S.members.length&&calc(m,prevM(month)).total;if(pv>0&&c.total-pv>=10)b.push('🚀 Rising');return b.map(x=>`<span class="bdg">${x}</span>`).join('')}
+
+/* ui bits */
+const COL=['#0f766e','#b45309','#7c3aed','#be123c','#1d4ed8','#4d7c0f','#c2410c','#0e7490'];
+function av(m,cls=''){if(m.photo)return`<img class="av ${cls}" src="${esc(m.photo)}" alt="">`;let h=0;for(const c of m.name)h=(h*31+c.charCodeAt(0))%COL.length;return`<span class="av ${cls}" style="background:${COL[h]}">${esc(m.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase())}</span>`}
+function ring(v,s=54,col='var(--brand)',txt){const r=s/2-5,c=2*Math.PI*r;return`<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" role="img" aria-label="${txt??Math.round(v)}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="var(--soft)" stroke-width="5"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*Math.min(100,v)/100} ${c}" transform="rotate(-90 ${s/2} ${s/2})"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="currentColor" font-size="${s/4.2}" font-weight="700">${txt??Math.round(v)}</text></svg>`}
+function trend(){const ms=[];let m=month;for(let i=0;i<6;i++){ms.unshift(m);m=prevM(m)}const W=560,H=170,all=S.teams.map(t=>ms.map(x=>teamScore(t,x))),mx=Math.max(10,...all.flat()),X=i=>30+i*(W-50)/5,Y=v=>H-24-v/mx*(H-44);
+  return`<svg viewBox="0 0 ${W} ${H}" style="width:100%" role="img" aria-label="Team score trend">`+ms.map((x,i)=>`<text x="${X(i)}" y="${H-5}" font-size="11" text-anchor="middle" fill="var(--mute)">${x}</text>`).join('')+S.teams.map((t,j)=>`<polyline fill="none" stroke="${t.color}" stroke-width="3" stroke-linecap="round" points="${all[j].map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`).join('')+`</svg><div class="mut">${S.teams.map(t=>`<span style="color:${t.color}">●</span> ${esc(t.name)}`).join(' &nbsp; ')}</div>`}
+
+/* views */
+const typing=()=>{const a=document.activeElement;return a&&a.closest&&a.closest('#app')&&/^(INPUT|SELECT)$/.test(a.tagName)&&a.type!=='checkbox'};
+function render(){
+  if(typing()){pending=true;return}pending=false;
+  const h=(location.hash||'#home').slice(1),o=ops(),tv=h==='tv';let body;
+  if(tv||h==='home'||!h)body=home(tv);else if(h==='tasks')body=tasksView();else if(h==='users'&&o)body=usersView();else if(h.startsWith('team-')&&S.teams.find(t=>t.id===h.slice(5)))body=teamView(S.teams.find(t=>t.id===h.slice(5)));else body=home(false);
+  document.body.className=tv?'tv':'';
+  const nav=tv?'':`<nav><a href="#home" class="${h==='home'?'on':''}">Dashboard</a>${S.teams.map(t=>`<a href="#team-${t.id}" class="${h==='team-'+t.id?'on':''}">${esc(t.name)}</a>`).join('')}<a href="#tasks" class="${h==='tasks'?'on':''}">Tasks</a>${o?`<a href="#users" class="${h==='users'?'on':''}">Users</a><button class="s" data-act="addteam">Add team</button>`:''}<a href="#tv">📺 TV mode</a></nav>`;
+  $('#app').innerHTML=`<div class="top"><h1>🛎️ Reception performance</h1><div class="ctl"><input type="month" value="${month}" data-act="month" aria-label="Month">${sess?`<span class="mut">${esc(sess.user.email)} · ${role()==='ops'?'Operations':role()==='leader'?'Team leader':'Viewer'}</span><button data-act="logout">Sign out</button>`:`<button class="p" data-act="login">Sign in</button>`}${tv?'<a href="#home" class="mut">Exit TV mode</a>':''}</div></div>${errMsg?`<div class="err">${esc(errMsg)}</div>`:''}${nav}${body}`}
+function home(tv){
+  if(!S.teams.length)return`<div class="card"><h2>No teams yet</h2><p class="mut">Run schema.sql in Supabase to load your teams, or sign in as Operations and add one.</p></div>`;
+  const ts=S.teams.map(t=>({...t,s:teamScore(t),ms:tm(t)})).sort((a,b)=>b.s-a.s),top=ts[0];
+  const all=S.members.map(m=>({...m,c:calc(m)})),best=a=>a.length?a.reduce((x,y)=>y.c.total>x.c.total?y:x):null;
+  const tmb=best(all.filter(m=>!m.leader)),tl=best(all.filter(m=>m.leader)),nm=all.length?all.reduce((x,y)=>y.c.mp>x.c.mp?y:x):null;
+  const wc=(k,m,v,sub,pre)=>`<div class="w">${m&&m.c[pre||'total']>0?av(m):'<span class="av" style="background:#6b7f82">—</span>'}<div><div class="k">${k}</div><div class="nm">${m&&m.c[pre||'total']>0?esc(m.name):'No scores yet'}</div><div class="sc"><b>${m?v:0}</b> ${sub}</div></div></div>`;
+  const pod=[ts[1],ts[0],ts[2]].map((t,i)=>t?`<div style="--c:${t.color}"><span class="m">${['🥈','🥇','🥉'][i]}</span><b>${esc(t.name)}</b><span class="n">${f1(t.s)}</span></div>`:'<span></span>').join('');
+  return`<div class="hero" style="--c:${top.color}"><div><div class="k">Champion team · ${month}</div><h2>${esc(top.name)}</h2><div class="faces">${top.ms.map(m=>av(m,'sm')).join('')}</div></div><div class="pts"><b>${f1(top.s)}</b>points per member</div></div>
+  <div class="pod">${pod}</div>
+  <div class="win">${wc('Highest team member',tmb,tmb?f1(tmb.c.total):0,'points')}${wc('Highest team leader',tl,tl?f1(tl.c.total):0,'points')}${wc('Most name mentions',nm,nm?nm.c.mp:0,nm?`points · ${nm.c.mc} review${nm.c.mc===1?'':'s'}`:'points','mp')}</div>
+  <div class="grid2"><div class="card"><h2>Team ranking</h2>${ts.map((t,i)=>`<div class="row"><span class="num">${i+1}</span>${ring(t.s,52,t.color,f1(t.s))}<div class="g"><a href="#team-${t.id}" style="color:inherit;font-weight:600;text-decoration:none">${esc(t.name)}</a><div class="mut">${t.ms.length} members · ${t.ms.reduce((a,m)=>a+calc(m).mc,0)} name mentions</div></div></div>`).join('')}</div>
+  <div class="card"><h2>Six-month trend</h2>${trend()}</div></div>
+  <div class="card"><h2>Everyone this month</h2>${all.sort((a,b)=>b.c.total-a.c.total).map((m,i)=>`<div class="row">${av(m,'sm')}<div class="g"><b>${esc(m.name)}</b> ${m.leader?'<span class="tag">Leader</span>':''} <span class="mut">${esc(team(m.team_id).name)}</span><div>${badges(m,m.c)}</div></div><span class="mut">${m.c.mc} mentions · ${m.c.mp} pts</span><span class="num">${f1(m.c.total)}</span></div>`).join('')}</div>
+  ${tv?'':'<p class="mut">Member score = average of the four criteria (0–100) + name-mention points (Google 3, TripAdvisor 5, other portals 7, Booking.com 10). Team score = average member score.</p>'}`}
+function teamView(t){const ed=canEdit(t.id),o=ops(),ms=tm(t);
+  return`<div class="th"><div class="ctl">${o?`<input type="color" value="${t.color}" data-act="tcolor" data-t="${t.id}" aria-label="Team colour"><input class="tn" value="${esc(t.name)}" data-act="tname" data-t="${t.id}" aria-label="Team name">`:`<h2 style="color:${t.color}">${esc(t.name)}</h2>`}</div><div style="text-align:center">${ring(teamScore(t),88,t.color,f1(teamScore(t)))}<div class="mut">team score</div></div></div>
+  ${o?`<div class="ctl" style="margin-bottom:14px"><button class="p" data-act="newmember" data-t="${t.id}">Add team member</button><button class="d" data-act="delteam" data-t="${t.id}">${confirmKey==='t'+t.id?'Click again to delete team':'Delete team'}</button></div>`:!ed?'<p class="mut">View only. Sign in as this team’s leader to enter scores.</p>':''}
+  <div class="mg">${ms.map(m=>memberCard(m,t,ed,o)).join('')||'<p class="mut">No members yet.</p>'}</div>`}
+function memberCard(m,t,ed,o){const c=calc(m),live=month===ym(),dis=ed?'':'disabled',tasks=S.tasks.filter(x=>applies(x,m));
+  const tkf=cat=>tasks.filter(x=>x.cat===cat).map(x=>{const key=x.id+'_'+m.id+'_'+(x.freq==='daily'?todayKey():month);return live?`<label class="tk"><input type="checkbox" data-act="tick" data-k="${key}" data-m="${m.id}" ${S.dn.has(key)?'checked':''} ${dis}><span>${esc(x.title)} <span class="mut">${x.freq==='daily'?'today':'this month'}</span></span></label>`:''}).join('');
+  const inp=(f,v,max)=>`<input type="number" min="0" max="${max}" value="${v||''}" placeholder="0" data-act="rate" data-f="${f}" data-m="${m.id}" aria-label="${f}" ${dis}>`;
+  return`<article class="mc" style="--c:${t.color}"><div class="mh">${av(m)}<div class="g"><div class="nm">${esc(m.name)}</div>${m.leader?'<span class="tag">Team leader</span>':'<span class="mut">Team member</span>'}</div>${ring(c.perf,54,t.color,f1(c.total))}${o?`<button class="s" data-act="editmember" data-m="${m.id}">Edit</button><button class="s d" data-act="delmember" data-m="${m.id}">${confirmKey==='m'+m.id?'Confirm':'Remove'}</button>`:''}</div><div>${badges(m,c)}</div>
+  <div class="ln"><span>Check-in &amp; check-out<em>score 0–100</em></span>${inp('checkin',c.r.checkin,100)}<b>${c.r.checkin||0}</b></div>
+  <div class="ln"><span>Guest engagement<em>score 0–100</em></span>${inp('engage',c.r.engage,100)}<b>${c.r.engage||0}</b></div>
+  <div class="ln"><span>Daily operation tasks<em>completion this month</em></span><b>${c.d==null?'—':c.d+'%'}</b></div>${tkf('daily')}
+  <div class="ln"><span>Training &amp; development<em>completion this month</em></span><b>${c.t==null?'—':c.t+'%'}</b></div>${tkf('train')}
+  <div class="men"><div class="ln"><span><b style="text-align:left">Name mentions</b><em>reviews naming ${esc(m.name)}</em></span><b>${c.mp} pts</b></div>${Object.keys(POINTS).map(p=>{const n=c.r['m_'+p]||0;return`<div class="ln"><span>${PN[p]}<em>${POINTS[p]} pts each</em></span>${inp('m_'+p,n,999)}<b>${n*POINTS[p]}</b></div>`}).join('')}</div></article>`}
+function tasksView(){const o=ops(),who=t=>t.to_id==='all'?'Everyone':S.teams.find(x=>x.id===t.to_id)?'Team: '+team(t.to_id).name:(S.members.find(x=>x.id===t.to_id)||{name:'Removed'}).name;
+  const opts=`<option value="all">Everyone</option>`+S.teams.map(t=>`<optgroup label="${esc(t.name)}"><option value="${t.id}">Whole team: ${esc(t.name)}</option>${tm(t).map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</optgroup>`).join('');
+  return`<div class="card"><h2>Daily and monthly tasks</h2>${S.tasks.map(t=>`<div class="row"><div class="g"><b>${esc(t.title)}</b><div class="mut">${CATS[t.cat]} · ${t.freq==='daily'?'Every day':'Once a month'} · ${esc(who(t))}</div></div>${o?`<button class="s d" data-act="deltask" data-t="${t.id}">${confirmKey==='k'+t.id?'Confirm':'Remove'}</button>`:''}</div>`).join('')||'<p class="mut">No tasks yet.</p>'}
+  ${o?`<div class="form"><label>Task<input id="tt" placeholder="e.g. Verify arrivals list"></label><label>Type<select id="tc"><option value="daily">Daily operation tasks</option><option value="train">Training &amp; development</option></select></label><label>Repeats<select id="tf"><option value="daily">Every day</option><option value="monthly">Once a month</option></select></label><label>Assign to<select id="ta">${opts}</select></label><button class="p" data-act="addtask">Add task</button></div>`:'<p class="mut">Only Operations can change tasks. Leaders tick them off on their team page.</p>'}</div>`}
+function usersView(){return`<div class="card"><h2>Users</h2><p class="mut">People appear here after they create an account. Set their role; leaders also need a team.</p>${S.profiles.map(p=>`<div class="row"><div class="g"><b>${esc(p.email)}</b></div><select data-act="urole" data-u="${p.id}" aria-label="Role">${['viewer','leader','ops'].map(r=>`<option value="${r}" ${p.role===r?'selected':''}>${{viewer:'Viewer',leader:'Team leader',ops:'Operations'}[r]}</option>`).join('')}</select><select data-act="uteam" data-u="${p.id}" aria-label="Team"><option value="">No team</option>${S.teams.map(t=>`<option value="${t.id}" ${p.team_id===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div>`).join('')}</div>`}
+
+/* modals */
+function openMember(id,tid){const m=id?S.members.find(x=>x.id===id):null;photo=m?m.photo||'':'';
+  $('#modal').innerHTML=`<div class="ov"><div class="md" role="dialog" aria-label="Team member profile"><h2>${m?'Edit profile':'New team member'}</h2><div class="ctl"><div id="pv">${m?av(m):'<span class="av" style="background:#6b7f82">?</span>'}</div><label style="flex:1">Picture<input type="file" accept="image/*" id="pf"></label></div><label>Name<input id="mn" value="${esc(m?m.name:'')}"></label><label>Role<select id="mr"><option value="0">Team member</option><option value="1" ${m&&m.leader?'selected':''}>Team leader</option></select></label><label>Team<select id="mt">${S.teams.map(t=>`<option value="${t.id}" ${(m?m.team_id:tid)===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select></label><div class="ctl"><button class="p" data-act="savemember" data-m="${id||''}">Save profile</button><button data-act="closemodal">Cancel</button></div></div></div>`;
+  $('#pf').onchange=async e=>{const f=e.target.files[0];if(f){photo=await readPhoto(f);$('#pv').innerHTML=`<img class="av" src="${photo}" alt="">`}};$('#mn').focus()}
+const readPhoto=f=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=160,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d'),k=Math.max(s/i.width,s/i.height),w=i.width*k,h=i.height*k;x.drawImage(i,(s-w)/2,(s-h)/2,w,h);res(c.toDataURL('image/jpeg',.82))};i.src=r.result};r.readAsDataURL(f)});
+function openLogin(){$('#modal').innerHTML=`<div class="ov"><div class="md" role="dialog" aria-label="Sign in"><h2>Sign in</h2><label>Email<input id="le" type="email" autocomplete="email"></label><label>Password<input id="lp" type="password" autocomplete="current-password"></label><p id="lm" class="mut"></p><div class="ctl"><button class="p" data-act="dologin">Sign in</button><button data-act="dosignup">Create account</button><button data-act="closemodal">Cancel</button></div></div></div>`;$('#le').focus()}
+
+/* events */
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,d=b.dataset;
+  if(['month','tname','tcolor','rate','tick','urole','uteam'].includes(a))return;
+  if(a==='login')openLogin();else if(a==='logout'){await sb.auth.signOut()}
+  else if(a==='dologin'||a==='dosignup'){const em=$('#le').value.trim(),pw=$('#lp').value;const r=a==='dologin'?await sb.auth.signInWithPassword({email:em,password:pw}):await sb.auth.signUp({email:em,password:pw});
+    if(r.error)$('#lm').textContent=r.error.message;else if(!r.data.session)$('#lm').textContent='Account created. Check your email to confirm it, then sign in.';else $('#modal').innerHTML=''}
+  else if(a==='addteam')run(sb.from('teams').insert({name:'Team '+(S.teams.length+1),color:COL[S.teams.length%COL.length],sort:S.teams.length+1}));
+  else if(a==='newmember')openMember(null,d.t);else if(a==='editmember')openMember(d.m);else if(a==='closemodal')$('#modal').innerHTML='';
+  else if(a==='savemember'){const name=$('#mn').value.trim();if(!name){$('#mn').focus();return}const row={name,leader:$('#mr').value==='1',team_id:$('#mt').value,photo};
+    run(d.m?sb.from('members').update(row).eq('id',d.m):sb.from('members').insert(row));$('#modal').innerHTML=''}
+  else if(a==='delmember'){if(confirmKey==='m'+d.m){confirmKey=null;run(sb.from('members').delete().eq('id',d.m))}else{confirmKey='m'+d.m;render()}}
+  else if(a==='delteam'){if(confirmKey==='t'+d.t){confirmKey=null;await run(sb.from('teams').delete().eq('id',d.t));location.hash='home'}else{confirmKey='t'+d.t;render()}}
+  else if(a==='deltask'){if(confirmKey==='k'+d.t){confirmKey=null;run(sb.from('tasks').delete().eq('id',d.t))}else{confirmKey='k'+d.t;render()}}
+  else if(a==='addtask'){const title=$('#tt').value.trim();if(!title){$('#tt').focus();return}run(sb.from('tasks').insert({title,cat:$('#tc').value,freq:$('#tf').value,to_id:$('#ta').value}));$('#tt').value=''}});
+document.addEventListener('change',e=>{const el=e.target,a=el.dataset&&el.dataset.act;if(!a)return;
+  if(a==='month'){if(el.value){month=el.value;render()}}
+  else if(a==='tname'){const v=el.value.trim();if(v)run(sb.from('teams').update({name:v}).eq('id',el.dataset.t));el.blur()}
+  else if(a==='tcolor')run(sb.from('teams').update({color:el.value}).eq('id',el.dataset.t));
+  else if(a==='rate'){const f=el.dataset.f,mx=f.startsWith('m_')?999:100,v=Math.max(0,Math.min(mx,Math.round(+el.value||0)));
+    run(sb.from('scores').upsert({member_id:el.dataset.m,month,[f]:v},{onConflict:'member_id,month'}));el.blur()}
+  else if(a==='tick')run(el.checked?sb.from('done').insert({key:el.dataset.k,member_id:el.dataset.m}):sb.from('done').delete().eq('key',el.dataset.k));
+  else if(a==='urole')run(sb.from('profiles').update({role:el.value}).eq('id',el.dataset.u));
+  else if(a==='uteam')run(sb.from('profiles').update({team_id:el.value||null}).eq('id',el.dataset.u))});
+document.addEventListener('focusout',()=>{clearTimeout(tmo);tmo=setTimeout(()=>{if(pending&&!typing())render()},300)});
+window.addEventListener('hashchange',()=>{confirmKey=null;render()});
+(async()=>{render();await loadProf();await load();
+  sb.auth.onAuthStateChange(async()=>{await loadProf();await load()});
+  sb.channel('live').on('postgres_changes',{event:'*',schema:'public'},lazyLoad).subscribe();setInterval(load,120000)})();
+</script></body></html>
